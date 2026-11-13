@@ -291,77 +291,77 @@ Python 3 and Jupyter. pandas for the tables, numpy for the synthetic customers, 
 
 Every image is 1400×900, shown here at width 900 — the same display width I use in my other course READMEs, which matches GitHub’s content column. The shots themselves are drawn with large type and tight framing so the tables and numbers stay readable at that width.
 
-<p align="center"><img src="assets/screenshots/01_repository_structure.png" alt="Repository folder structure" width="900"></p>
-
 #### 01 · Repository folder structure
 
-<p align="center"><img src="assets/screenshots/02_assignment_brief.png" alt="Assignment brief, page 1" width="900"></p>
+<p align="center"><img src="assets/screenshots/01_repository_structure.png" alt="Repository folder structure" width="900"></p>
 
 #### 02 · Assignment brief
 
-<p align="center"><img src="assets/screenshots/03_diabetes_raw_preview.png" alt="First rows of the diabetes CSV" width="900"></p>
+<p align="center"><img src="assets/screenshots/02_assignment_brief.png" alt="Assignment brief, page 1" width="900"></p>
 
 #### 03 · First rows of diabetes_unclean.csv
 
-<p align="center"><img src="assets/screenshots/04_missing_values.png" alt="Fifteen missing cells by column" width="900"></p>
+<p align="center"><img src="assets/screenshots/03_diabetes_raw_preview.png" alt="First rows of the diabetes CSV" width="900"></p>
 
 #### 04 · Fifteen missing cells, by column
 
-<p align="center"><img src="assets/screenshots/05_descriptive_stats.png" alt="Descriptive statistics and outliers" width="900"></p>
+<p align="center"><img src="assets/screenshots/04_missing_values.png" alt="Fifteen missing cells by column" width="900"></p>
 
 #### 05 · Descriptive statistics, with creatinine and VLDL callouts
 
-<p align="center"><img src="assets/screenshots/06_mean_vs_median.png" alt="Mean and median fill values" width="900"></p>
+<p align="center"><img src="assets/screenshots/05_descriptive_stats.png" alt="Descriptive statistics and outliers" width="900"></p>
 
 #### 06 · Mean versus median fill, both reaching zero missing values
 
-<p align="center"><img src="assets/screenshots/07_scaled_head.png" alt="First scaled z-score rows" width="900"></p>
+<p align="center"><img src="assets/screenshots/06_mean_vs_median.png" alt="Mean and median fill values" width="900"></p>
 
 #### 07 · First rows after StandardScaler
 
-<p align="center"><img src="assets/screenshots/08_before_cleaning.png" alt="Raw ten-row table before cleaning" width="900"></p>
+<p align="center"><img src="assets/screenshots/07_scaled_head.png" alt="First scaled z-score rows" width="900"></p>
 
 #### 08 · Before cleaning (first 10 rows)
 
-<p align="center"><img src="assets/screenshots/09_after_cleaning.png" alt="Ten-row table after mean fill" width="900"></p>
+<p align="center"><img src="assets/screenshots/08_before_cleaning.png" alt="Raw ten-row table before cleaning" width="900"></p>
 
 #### 09 · After mean fill (first 10 rows of the nine scaled columns)
 
-<p align="center"><img src="assets/screenshots/10_after_scaling.png" alt="Ten-row table after scaling" width="900"></p>
+<p align="center"><img src="assets/screenshots/09_after_cleaning.png" alt="Ten-row table after mean fill" width="900"></p>
 
 #### 10 · After scaling (first 10 rows)
 
-<p align="center"><img src="assets/screenshots/11_scaled_summary.png" alt="Scaled columns with mean near 0 and std near 1" width="900"></p>
+<p align="center"><img src="assets/screenshots/10_after_scaling.png" alt="Ten-row table after scaling" width="900"></p>
 
 #### 11 · After scaling, mean ≈ 0 and std ≈ 1
 
-<p align="center"><img src="assets/screenshots/12_data_quality.png" alt="Gender case and CLASS trailing spaces" width="900"></p>
+<p align="center"><img src="assets/screenshots/11_scaled_summary.png" alt="Scaled columns with mean near 0 and std near 1" width="900"></p>
 
 #### 12 · Gender case and CLASS trailing spaces, which the notebooks do not tidy
 
-<p align="center"><img src="assets/screenshots/13_customer_tables.png" alt="Five customers at three stages" width="900"></p>
+<p align="center"><img src="assets/screenshots/12_data_quality.png" alt="Gender case and CLASS trailing spaces" width="900"></p>
 
 #### 13 · Five customers: raw, mean-filled, and scaled
 
-<p align="center"><img src="assets/screenshots/14_imputer_and_split.png" alt="SimpleImputer and train/test split" width="900"></p>
+<p align="center"><img src="assets/screenshots/13_customer_tables.png" alt="Five customers at three stages" width="900"></p>
 
 #### 14 · SimpleImputer and the 70/30 split
 
-<p align="center"><img src="assets/screenshots/15_regression_metrics.png" alt="MAE and R-squared at three stages" width="900"></p>
+<p align="center"><img src="assets/screenshots/14_imputer_and_split.png" alt="SimpleImputer and train/test split" width="900"></p>
 
 #### 15 · MAE and R² before cleaning, after cleaning, and after scaling
 
-<p align="center"><img src="assets/screenshots/16_imputation_source.png" alt="Mean and median fillna source" width="900"></p>
+<p align="center"><img src="assets/screenshots/15_regression_metrics.png" alt="MAE and R-squared at three stages" width="900"></p>
 
 #### 16 · Mean and median fill in the diabetes notebook
 
-<p align="center"><img src="assets/screenshots/17_scaler_source.png" alt="StandardScaler source" width="900"></p>
+<p align="center"><img src="assets/screenshots/16_imputation_source.png" alt="Mean and median fillna source" width="900"></p>
 
 #### 17 · StandardScaler on the mean-filled lab columns
 
-<p align="center"><img src="assets/screenshots/18_group_report.png" alt="Group report title page" width="900"></p>
+<p align="center"><img src="assets/screenshots/17_scaler_source.png" alt="StandardScaler source" width="900"></p>
 
 #### 18 · Group report title page
+
+<p align="center"><img src="assets/screenshots/18_group_report.png" alt="Group report title page" width="900"></p>
 
 ---
 
