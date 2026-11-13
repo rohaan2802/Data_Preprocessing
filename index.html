@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Preprocessing — Cleaning, Imputation, and Scaling</title>
+  <meta name="description" content="FAST-NUCES ML for Robotics assignment: mean and median imputation and StandardScaler on a 1,009-row diabetes lab table with 15 missing cells, plus a small customer notebook that compares MAE and R-squared.">
+  <meta name="author" content="Mohammad Rohaan">
+  <meta property="og:title" content="Data Preprocessing — Cleaning, Imputation, and Scaling">
+  <meta property="og:description" content="Two Jupyter notebooks for ML for Robotics at FAST-NUCES, Spring 2026. A 1,009-row diabetes table with 15 missing cells, cleaned and scaled.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rohaan2802.github.io/Data_Preprocessing/">
+  <meta property="og:image" content="https://rohaan2802.github.io/Data_Preprocessing/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3b348c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><span class="mark">DP</span> Data Preprocessing</a>
+      <nav id="site-nav" aria-label="Primary">
+        <a href="#links">Links</a>
+        <a href="#overview">Overview</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#steps">Steps</a>
+        <a href="#results">Results</a>
+        <a href="#gallery">Screenshots</a>
+        <a href="#structure">Structure</a>
+      </nav>
+      <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Switch theme">&#9789;</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero" id="top">
+      <p class="eyebrow">FAST-NUCES · Spring 2026 · ML for Robotics (CS-4090)</p>
+      <h1>Data Preprocessing — Cleaning, Imputation, and Scaling</h1>
+      <p class="lead">My ML for Robotics assignment: a 1,009-row diabetes lab table with 15 missing cells, cleaned with both the mean and the median and then scaled, plus a small customer notebook where I compared MAE and R² before and after cleaning.</p>
+      <div class="chips" aria-label="Project badges">
+        <span class="chip c-py"><b>Language</b><span>Python</span></span>
+        <span class="chip c-pd"><b>Library</b><span>pandas</span></span>
+        <span class="chip c-sk"><b>Library</b><span>scikit-learn</span></span>
+        <span class="chip c-fa"><b>FAST-NUCES</b><span>Spring 2026</span></span>
+        <span class="chip c-co"><b>Course</b><span>CS-4090</span></span>
+        <span class="chip c-li"><b>License</b><span>MIT</span></span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/rohaan2802/Data_Preprocessing">GitHub repository</a>
+        <a class="btn ghost" href="https://github.com/rohaan2802/Data_Preprocessing/archive/refs/heads/main.zip">Download ZIP</a>
+      </div>
+      <div class="stats" aria-label="Project facts">
+        <div class="stat"><b>1,009</b><span>Rows in the diabetes table</span></div>
+        <div class="stat"><b>14</b><span>Columns</span></div>
+        <div class="stat"><b>15</b><span>Missing cells</span></div>
+        <div class="stat"><b>2</b><span>Notebooks</span></div>
+        <div class="stat"><b>0</b><span>NaNs after either fill</span></div>
+        <div class="stat"><b>9</b><span>Scaled lab features</span></div>
+      </div>
+    </div>
+
+    <section id="links">
+      <div class="wrap">
+        <h2>Live Links</h2>
+        <p class="sub">The three main addresses. The live page will go live after these files are pushed and GitHub Pages is turned on (Settings → Pages → Deploy from branch, folder <code>/</code> on <code>main</code>). That address will 404 until then. The dataset is about 51 KB and lives in the repository.</p>
+        <div class="links">
+          <a class="link-card" href="https://rohaan2802.github.io/Data_Preprocessing/">
+            <span class="ic">Pg</span>
+            <div>
+              <h3>Live page</h3>
+              <p>This site, once GitHub Pages is enabled on main after a push.</p>
+              <p class="meta">https://rohaan2802.github.io/Data_Preprocessing/</p>
+            </div>
+          </a>
+          <a class="link-card" href="https://github.com/rohaan2802/Data_Preprocessing">
+            <span class="ic">Gh</span>
+            <div>
+              <h3>Repository</h3>
+              <p>Source, notebooks, dataset and this site.</p>
+              <p class="meta">https://github.com/rohaan2802/Data_Preprocessing</p>
+            </div>
+          </a>
+          <a class="link-card" href="https://github.com/rohaan2802/Data_Preprocessing/archive/refs/heads/main.zip">
+            <span class="ic">Dl</span>
+            <div>
+              <h3>Download repo (ZIP)</h3>
+              <p>A ZIP of the main branch.</p>
+              <p class="meta">https://github.com/rohaan2802/Data_Preprocessing/archive/refs/heads/main.zip</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="wrap prose">
+        <h2>Overview</h2>
+        <p>This is my data-preprocessing assignment for <strong>ML for Robotics (CS-4090)</strong> with Dr. Maryam Iqbal, BCS 8A, Spring 2026, at FAST-NUCES. The brief asks for a dataset of at least 1,000 rows, a missing-value check, a clean with both the mean and the median, scaling, and a before / after / scaled display.</p>
+        <p>I did that on <code>diabetes_unclean.csv</code> — 1,009 rows, 14 columns, 15 missing cells — in <code class="wrap">notebooks/02_diabetes_cleaning_and_scaling.ipynb</code>. A second notebook, <code class="wrap">notebooks/01_customer_cleaning_and_scaling.ipynb</code>, uses a tiny customer table so I could practise <code>SimpleImputer</code>, a train/test split, and a linear regression that reports MAE and R². The group report is a joint write-up with Abdulmanan (22I-2391). The notebooks here are my local copies.</p>
+        <p>The numbers on this page come from re-running both notebooks (Python 3.14.7, pandas 2.3.3, scikit-learn 1.9.1). They match the outputs that were already stored in the files. I have not rounded anything to look tidier than it was.</p>
+        <p>The PDF is headed Assignment# 01 (CLO-1), the filename is Asg-2, and the report says Assignment 02. I followed the six preprocessing bullets on the page. The written Q1 about core ML ideas and robotics is not in this repository.</p>
+      </div>
+    </section>
+
+    <section id="dataset">
+      <div class="wrap">
+        <h2>The dataset</h2>
+        <p class="sub"><code>data/diabetes_unclean.csv</code> is about 51 KB, so it is tracked in the repo. The diabetes notebook reads it as <code class="wrap">../data/diabetes_unclean.csv</code>. The assignment asked for at least 1,000 rows and 4 columns; this file meets that.</p>
+        <p class="prose">The columns are lab-style fields around a diabetes label: urea, creatinine, glycated haemoglobin, a cholesterol panel, BMI, and <code>CLASS</code> with values Y / N / P. The first row is <code>ID=502</code>, <code>No_Pation=17975</code>, <code>Gender=F</code>, <code>AGE=50</code>, <code>Urea=4.7</code>, <code>Cr=46</code>, <code>HbA1c=4.9</code>, <code>Chol=4.2</code>, <code>TG=0.9</code>, <code>HDL=2.4</code>, <code>LDL=1.4</code>, <code>VLDL=0.5</code>, <code>BMI=24.0</code>, <code>CLASS=N</code>.</p>
+        <div class="table-wrap" style="margin:18px 0 22px">
+          <table>
+            <thead>
+              <tr><th>Column</th><th>What it is</th><th>Type / notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ID</code></td><td>Record identifier</td><td>Numeric, but not unique: 800 distinct values in 1,009 rows (209 duplicate-ID rows).</td></tr>
+              <tr><td><code>No_Pation</code></td><td>Patient file number</td><td>Numeric, 961 distinct values. A large ID (max about 7.54×10⁷), not a lab analyte. Dropped before scaling.</td></tr>
+              <tr><td><code>Gender</code></td><td>Sex of the patient</td><td>Categorical. M 570, F 437, and lowercase <code>f</code> twice. Not cleaned.</td></tr>
+              <tr><td><code>AGE</code></td><td>Age in years</td><td>Numeric, 25–79, one missing cell (row 979). Imputed, then dropped rather than scaled.</td></tr>
+              <tr><td><code>Urea</code></td><td>Blood urea</td><td>1 missing. Mean 5.131, median 4.6, max 38.9.</td></tr>
+              <tr><td><code>Cr</code></td><td>Creatinine</td><td>2 missing. Mean 68.973, median 60, max <strong>800</strong>. The most skewed lab column.</td></tr>
+              <tr><td><code>HbA1c</code></td><td>Glycated haemoglobin, the main diabetes marker</td><td>3 missing — the most of any column. Mean 8.284, median 8.0, range 0.9–16.</td></tr>
+              <tr><td><code>Chol</code></td><td>Total cholesterol</td><td>2 missing. Mean 4.864, median 4.8, max 10.3.</td></tr>
+              <tr><td><code>TG</code></td><td>Triglycerides</td><td>2 missing. Mean 2.349, median 2.0, max 13.8.</td></tr>
+              <tr><td><code>HDL</code></td><td>High-density lipoprotein cholesterol</td><td>1 missing. Mean 1.204, median 1.1, max 9.9.</td></tr>
+              <tr><td><code>LDL</code></td><td>Low-density lipoprotein cholesterol</td><td>2 missing. Mean 2.610, median 2.5, max 9.9.</td></tr>
+              <tr><td><code>VLDL</code></td><td>Very-low-density lipoprotein cholesterol</td><td>1 missing. Mean 1.851, median 0.9, max <strong>35</strong>.</td></tr>
+              <tr><td><code>BMI</code></td><td>Body mass index</td><td>No missing cells. Mean 29.590, median 30, range 19–47.75. Scaled with the lab columns.</td></tr>
+              <tr><td><code>CLASS</code></td><td>Diabetes label</td><td>Y 840, N 102, P 53, plus trailing-space labels <code>Y </code> (13) and <code>N </code> (1). Not cleaned, not used as a target here.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid g-3">
+          <article class="card">
+            <h3>1,009 × 14</h3>
+            <p>Fifteen missing cells, each in a different row, clustered near the end of the file (rows 951 to 1006). <code>ID</code>, <code>No_Pation</code>, <code>Gender</code>, <code>BMI</code> and <code>CLASS</code> have none.</p>
+          </article>
+          <article class="card">
+            <h3>Things I did not tidy</h3>
+            <p>The two lowercase <code>f</code> genders, the 14 CLASS labels with a trailing space, and the fact that ID is not unique. The notebooks leave them as they are. Stripped, CLASS is Y 853, N 103, P 53.</p>
+          </article>
+          <article class="card">
+            <h3>Brief and report</h3>
+            <p>The one-page brief and the 11-page group report sit in <code>assignment/</code>. The report describes a seaborn missing-value bar; the notebook I kept here prints the counts and does not import seaborn.</p>
+            <p class="meta">assignment/</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="steps">
+      <div class="wrap">
+        <h2>The preprocessing steps</h2>
+        <p class="sub">This is the diabetes notebook, top to bottom, which covers bullets a–f in the brief. The customer notebook is extra practice and is described at the end of this section.</p>
+
+        <div class="step prose">
+          <h3>1. Load and look</h3>
+          <p>I read the CSV with pandas and called <code>head()</code> and <code>describe()</code>. Shape is 1,009 rows by 14 columns. <code>describe()</code> is where the creatinine max of 800 and the VLDL max of 35 first jumped out — next to medians of 60 and 0.9. Counts on those columns are 1,007 and 1,008, because of the missing cells.</p>
+        </div>
+
+        <div class="step prose">
+          <h3>2. Counting missing values</h3>
+          <p><code>df.isnull().sum()</code> per column, then <code>df.isnull().sum().sum()</code> for the total. The total is <strong>15</strong>:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>AGE</th><th>Urea</th><th>Cr</th><th>HbA1c</th><th>Chol</th><th>TG</th><th>HDL</th><th>LDL</th><th>VLDL</th><th>Others</th></tr></thead>
+              <tbody><tr><td>1</td><td>1</td><td>2</td><td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>1</td><td>0</td></tr></tbody>
+            </table>
+          </div>
+          <p>The 15 incomplete rows are 951, 952, 954, 962, 963, 975, 979, 983, 988, 990, 999, 1001, 1004, 1005 and 1006. The first 10 rows of the file, which is what the notebook draws as “before cleaning”, happen to be complete. The holes sit later.</p>
+        </div>
+
+        <div class="step prose">
+          <h3>3. Mean versus median imputation</h3>
+          <p>The brief asked for both, so I kept two copies:</p>
+          <pre>df_Mean   = df.fillna(df.mean(numeric_only=True))
+df_Median = df.fillna(df.median(numeric_only=True))</pre>
+          <p><code>numeric_only=True</code> leaves Gender and CLASS alone. Both copies print <strong>0</strong> remaining missing values. The fill values that actually went into the 15 holes:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Column</th><th>Rows (0-based)</th><th>Mean fill</th><th>Median fill</th><th>Difference</th></tr></thead>
+              <tbody>
+                <tr><td>AGE</td><td>979</td><td>53.620</td><td>55.0</td><td>−1.380</td></tr>
+                <tr><td>Urea</td><td>1004</td><td>5.131</td><td>4.6</td><td>+0.531</td></tr>
+                <tr><td>Cr</td><td>963, 1001</td><td>68.973</td><td>60.0</td><td>+8.973</td></tr>
+                <tr><td>HbA1c</td><td>954, 990, 1005</td><td>8.284</td><td>8.0</td><td>+0.284</td></tr>
+                <tr><td>Chol</td><td>962, 983</td><td>4.864</td><td>4.8</td><td>+0.064</td></tr>
+                <tr><td>TG</td><td>951, 988</td><td>2.349</td><td>2.0</td><td>+0.349</td></tr>
+                <tr><td>HDL</td><td>999</td><td>1.204</td><td>1.1</td><td>+0.104</td></tr>
+                <tr><td>LDL</td><td>952, 975</td><td>2.610</td><td>2.5</td><td>+0.110</td></tr>
+                <tr><td>VLDL</td><td>1006</td><td>1.851</td><td>0.9</td><td>+0.951</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Creatinine and VLDL are the two where the mean is pulled furthest from the median. If I had to pick one fill for a later model, I would use the median on those columns. Only the mean-filled frame is passed on to the scaler; the median copy is computed, checked for zeros, and then left aside, which is how the notebook is written.</p>
+        </div>
+
+        <div class="step prose">
+          <h3>4. Outliers, which is why the median looks safer</h3>
+          <p>Creatinine maxes at <strong>800</strong> against a median of 60 (mean 68.973, std 59.813). There are 17 rows with Cr above 200, and 7 of those are above 400. VLDL maxes at <strong>35</strong> against a median of 0.9 (mean 1.851); 44 rows are above 10. Urea also has a long tail (max 38.9, median 4.6). The mean is a fair fill on a well-behaved column such as Chol (mean 4.864, median 4.8). On Cr and VLDL it is pulled up by those tails, which is the usual reason to prefer the median.</p>
+        </div>
+
+        <div class="step prose">
+          <h3>5. Dropping columns before scaling</h3>
+          <p>I dropped <code>ID</code>, <code>No_Pation</code>, <code>Gender</code>, <code>AGE</code> and <code>CLASS</code> from the mean copy. Identifiers and categoricals should not be z-scored. AGE is numeric, but I dropped it here rather than scaling it, so age never enters the feature matrix in this notebook. That leaves nine columns: Urea, Cr, HbA1c, Chol, TG, HDL, LDL, VLDL, BMI.</p>
+        </div>
+
+        <div class="step prose">
+          <h3>6. StandardScaler</h3>
+          <p>scikit-learn’s <code>StandardScaler</code> applies, column by column:</p>
+          <p class="formula">z = (x − μ) / σ</p>
+          <p>μ is the column mean and σ is the <em>population</em> standard deviation (sklearn’s default, ddof=0), not the sample one. <code>fit_transform</code> is called on the whole 1,009-row mean-filled frame — there is no train/test split in the diabetes notebook, so there is no train-only fit to talk about here. The result is wrapped back into a DataFrame and rounded to 4 decimals.</p>
+          <p>The first printed z-score row (Urea … BMI) is:</p>
+          <p class="formula">−0.1472, −0.3847, −1.3384, −0.5125, −1.0382, 1.8187, −1.0859, −0.3704, −1.1307</p>
+          <p>After scaling, every one of those nine columns has a mean on the order of 10⁻¹⁶ and a population standard deviation of 1.0, which is what the formula is supposed to do. The point of this step is that a later distance-based or gradient-based model will not let creatinine (raw scale around 60–800) drown HDL (raw scale around 1).</p>
+        </div>
+
+        <div class="step prose">
+          <h3>7. Displaying the three stages</h3>
+          <p>A small <code>plot_table</code> helper draws the first 10 rows as matplotlib tables: the raw 14-column frame, the 9-column mean-filled frame after the drop, and the same 9 columns as z-scores. That is bullet (f) in the brief. As I noted above, those first 10 raw rows do not contain any of the 15 NaNs.</p>
+        </div>
+
+        <div class="step prose">
+          <h3>8. The customer notebook: imputer, split, and a regression</h3>
+          <p>This notebook is not required by the six bullets. It is three short experiments on a made-up customer table.</p>
+          <p><strong>Five customers, mean fill, three coloured tables.</strong> Ages {25, 30, NaN, 45, 35}, incomes {50000, NaN, 60000, 80000, 75000}, spending scores {60, 70, 80, NaN, 50}. Column means are Age 33.75, Income 66,250, SpendingScore 65. After <code>StandardScaler</code> the cleaned table is on a z-score scale.</p>
+          <p><strong>Six customers, <code class="wrap">SimpleImputer(strategy='mean')</code>, then a 70/30 split.</strong> The imputer statistics are Age 35, Income 71,000, SpendingScore 70. <code class="wrap">train_test_split(..., test_size=0.3, random_state=42)</code> leaves rows 5, 2, 4, 3 in the train set and rows 0, 1 in the test set. The imputer and the scaler are both fit on the <strong>whole</strong> six-row frame, which leaks test information into μ and σ. That is how the cell is written; I have not quietly changed it. On a real modelling task I would fit both on the training rows only.</p>
+          <p><strong>Fifty synthetic customers and a linear regression.</strong> <code>np.random.seed(42)</code>, two planted NaNs (Income at row 5, SpendingScore at row 10), <code>LinearRegression</code> on Age and Income to predict SpendingScore, <code>test_size=0.2</code>, <code>random_state=42</code>, which gives 10 test rows. The “before cleaning” path fills both features and the target with <strong>0</strong>. The “after cleaning” path uses column means. The “after scaling” path standardises the already-cleaned features (again, the whole X, before the split). Because ordinary least squares with an intercept is invariant to that kind of scaling, MAE and R² after scaling are identical to the cleaned row. The numbers themselves are in the results section below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <h2>Results and what I take from them</h2>
+        <p class="sub">These are the official figures from the re-run. I did not tidy them to look better than they are.</p>
+
+        <h3>Diabetes missingness and scaling</h3>
+        <div class="grid g-3" style="margin-bottom:22px">
+          <article class="card">
+            <h3>15 missing, then 0</h3>
+            <p>Mean fill and median fill both report 0 remaining missing values on the numeric columns. Gender and CLASS were never part of the fill.</p>
+          </article>
+          <article class="card">
+            <h3>Why I would pick the median</h3>
+            <p>Creatinine maxes at 800 against a median of 60 (mean 68.97). VLDL maxes at 35 against a median of 0.9 (mean 1.85). Seventeen rows have Cr above 200. The mean is pulled up; the median is not.</p>
+          </article>
+          <article class="card">
+            <h3>After scaling</h3>
+            <p>Nine columns, means on the order of 10⁻¹⁶, population standard deviations of 1.0. First z-score row: −0.1472, −0.3847, −1.3384, −0.5125, −1.0382, 1.8187, −1.0859, −0.3704, −1.1307.</p>
+          </article>
+        </div>
+
+        <h3>Customer regression (10 test rows, seed 42)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Stage</th><th>How NaNs were handled</th><th>MAE</th><th>R²</th></tr></thead>
+            <tbody>
+              <tr><td>Before Cleaning</td><td>Features and the target filled with 0</td><td>29.779585</td><td>−0.017902</td></tr>
+              <tr><td>After Cleaning</td><td>Column-mean fill</td><td>31.184247</td><td>−0.094195</td></tr>
+              <tr><td>After Scaling</td><td>Mean-filled features, then StandardScaler</td><td>31.184247</td><td>−0.094195</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">MAE goes <strong>up</strong> after a mean fill, and every R² is <strong>below zero</strong>. Age and Income do not explain SpendingScore on this 50-row random table, and filling the target with 0 versus the column mean changes which values land in the test split enough to move the metric. After scaling, the numbers are identical to the cleaned row, as expected for OLS with an intercept. I am leaving that result as it is: cleaning did not help this particular toy model, and scaling did not change it. The useful part of the cell is still the reminder to use MAE and R² for regression, and precision / recall when a false positive or a false negative is the thing you care about.</p>
+
+        <h3>Findings I would actually say in a viva</h3>
+        <div class="grid g-2" style="margin-bottom:8px">
+          <article class="card">
+            <h3>The diabetes pipeline does what the brief asked</h3>
+            <p>A 1,009-row file, 15 holes found and filled two ways, nine lab columns scaled to mean ≈ 0 and std ≈ 1, and three snapshot tables. That is a–f.</p>
+          </article>
+          <article class="card">
+            <h3>Median is the better story on this file</h3>
+            <p>Both fills reach 0, but Cr and VLDL are skewed. The mean fill for Cr is 68.973 against a median of 60; for VLDL it is 1.851 against 0.9. I would say “median” if asked which one to keep.</p>
+          </article>
+          <article class="card">
+            <h3>The toy regression is an honest miss</h3>
+            <p>R² is negative at every stage and MAE gets worse after cleaning. That is not a bug in the metric; the 50-row table has no real relationship, and the “before” path treats the target differently.</p>
+          </article>
+          <article class="card">
+            <h3>Scaling is not a magic improvement</h3>
+            <p>For OLS with an intercept, z-scoring the features cannot change MAE or R², and in this notebook it does not. Scaling matters for models that care about distance or step size, which this regression is not.</p>
+          </article>
+        </div>
+
+        <h3>Limitations</h3>
+        <ul class="prose">
+          <li>The written Q1 in the brief is not in this repo.</li>
+          <li><code>Gender</code> and <code>CLASS</code> are not normalised (mixed case, trailing spaces). No classifier is trained on <code>CLASS</code>.</li>
+          <li><code>AGE</code> is dropped before scaling. Only the mean-filled diabetes frame is passed to <code>StandardScaler</code>.</li>
+          <li>In the customer notebook, the scaler (and, in the six-row cell, the imputer) is fit on the full frame before <code>train_test_split</code>. That leaks test statistics. I left the cells as I wrote them.</li>
+          <li>The “before cleaning” regression fills NaNs with 0, including the target.</li>
+          <li><code>Styler.applymap</code> in that same cell is deprecated (<code>Styler.map</code>). It still draws the table; it just prints a warning.</li>
+          <li>The group report describes a seaborn bar chart of missing values. The notebook I kept here prints the counts and does not import seaborn or draw that bar.</li>
+          <li>The assignment PDF, the filename, and the report disagree on whether this is assignment 01 or 02.</li>
+        </ul>
+
+        <h3>Tech stack</h3>
+        <p class="prose">Python 3 and Jupyter. pandas for the tables, numpy for the synthetic customers, matplotlib for the snapshot figures, and scikit-learn for <code>SimpleImputer</code>, <code>StandardScaler</code>, <code>train_test_split</code>, <code>LinearRegression</code>, <code>mean_absolute_error</code> and <code>r2_score</code>. I re-ran both notebooks on Windows 10 with Python 3.14.7, pandas 2.3.3, numpy 2.4.4, matplotlib 3.10.9 and scikit-learn 1.9.1. Python 3.10+ with current versions of those libraries should be enough. There is no extra training checkpoint and no extra download. Dependencies are listed in <code>requirements.txt</code>.</p>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <h2>Screenshots</h2>
+        <p class="sub">Eighteen snapshots, all 1400×900. They sit one to a row on a phone, two on a tablet, and three on a desktop, with an even gap between them. Click any image to enlarge it, and use the arrow keys to move between them.</p>
+        <div class="filters">
+          <button class="filter is-on" data-filter="all" type="button">All</button>
+          <button class="filter" data-filter="diabetes" type="button">Diabetes</button>
+          <button class="filter" data-filter="customer" type="button">Customer</button>
+          <button class="filter" data-filter="results" type="button">Results</button>
+          <button class="filter" data-filter="source" type="button">Source</button>
+          <button class="filter" data-filter="assignment" type="button">Assignment</button>
+          <button class="filter" data-filter="structure" type="button">Structure</button>
+          <label class="search"><span aria-hidden="true">Q</span><input id="shot-search" type="search" placeholder="Search screenshots…"></label>
+        </div>
+        <div class="gallery">
+      <figure class="shot" data-tags="structure" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/01_repository_structure.webp" srcset="assets/thumbs/01_repository_structure.webp 1280w, assets/screenshots/01_repository_structure.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Repository folder structure" data-full="assets/screenshots/01_repository_structure.png" loading="lazy"></div>
+        <figcaption><h3>Repository folder structure</h3><p>The layout after I grouped assignment files, notebooks, data and the website.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="assignment" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/02_assignment_brief.webp" srcset="assets/thumbs/02_assignment_brief.webp 1280w, assets/screenshots/02_assignment_brief.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Assignment brief" data-full="assets/screenshots/02_assignment_brief.png" loading="lazy"></div>
+        <figcaption><h3>Assignment brief</h3><p>The one-page ML for Robotics brief: a dataset of at least 1,000 rows, mean and median fill, then scale.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/03_diabetes_raw_preview.webp" srcset="assets/thumbs/03_diabetes_raw_preview.webp 1280w, assets/screenshots/03_diabetes_raw_preview.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Raw diabetes table" data-full="assets/screenshots/03_diabetes_raw_preview.png" loading="lazy"></div>
+        <figcaption><h3>Raw diabetes table</h3><p>First rows of diabetes_unclean.csv: 1,009 rows, 14 columns.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/04_missing_values.webp" srcset="assets/thumbs/04_missing_values.webp 1280w, assets/screenshots/04_missing_values.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Fifteen missing cells" data-full="assets/screenshots/04_missing_values.png" loading="lazy"></div>
+        <figcaption><h3>Fifteen missing cells</h3><p>Per-column missing counts. Total 15, each in a different row.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/05_descriptive_stats.webp" srcset="assets/thumbs/05_descriptive_stats.webp 1280w, assets/screenshots/05_descriptive_stats.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Descriptive statistics" data-full="assets/screenshots/05_descriptive_stats.png" loading="lazy"></div>
+        <figcaption><h3>Descriptive statistics</h3><p>Creatinine maxes at 800 (median 60) and VLDL at 35 (median 0.9).</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/06_mean_vs_median.webp" srcset="assets/thumbs/06_mean_vs_median.webp 1280w, assets/screenshots/06_mean_vs_median.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Mean versus median fill" data-full="assets/screenshots/06_mean_vs_median.png" loading="lazy"></div>
+        <figcaption><h3>Mean versus median fill</h3><p>Both fills reach 0 remaining NaNs. Cr and VLDL show why the median is safer.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/07_scaled_head.webp" srcset="assets/thumbs/07_scaled_head.webp 1280w, assets/screenshots/07_scaled_head.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="First scaled rows" data-full="assets/screenshots/07_scaled_head.png" loading="lazy"></div>
+        <figcaption><h3>First scaled rows</h3><p>StandardScaler on the nine lab and BMI columns, rounded to 4 decimals.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/08_before_cleaning.webp" srcset="assets/thumbs/08_before_cleaning.webp 1280w, assets/screenshots/08_before_cleaning.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Before cleaning" data-full="assets/screenshots/08_before_cleaning.png" loading="lazy"></div>
+        <figcaption><h3>Before cleaning</h3><p>First 10 raw rows, including the original 14 columns.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/09_after_cleaning.webp" srcset="assets/thumbs/09_after_cleaning.webp 1280w, assets/screenshots/09_after_cleaning.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="After cleaning" data-full="assets/screenshots/09_after_cleaning.png" loading="lazy"></div>
+        <figcaption><h3>After cleaning</h3><p>First 10 rows of the mean-filled numeric columns that go on to be scaled.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/10_after_scaling.webp" srcset="assets/thumbs/10_after_scaling.webp 1280w, assets/screenshots/10_after_scaling.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="After scaling" data-full="assets/screenshots/10_after_scaling.png" loading="lazy"></div>
+        <figcaption><h3>After scaling</h3><p>The same 10 rows as z-scores, mean near 0 and std near 1.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/11_scaled_summary.webp" srcset="assets/thumbs/11_scaled_summary.webp 1280w, assets/screenshots/11_scaled_summary.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Scaled summary" data-full="assets/screenshots/11_scaled_summary.png" loading="lazy"></div>
+        <figcaption><h3>Scaled summary</h3><p>Every scaled column sits at mean ≈ 0 and population std ≈ 1.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="diabetes results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/12_data_quality.webp" srcset="assets/thumbs/12_data_quality.webp 1280w, assets/screenshots/12_data_quality.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Gender and CLASS quirks" data-full="assets/screenshots/12_data_quality.png" loading="lazy"></div>
+        <figcaption><h3>Gender and CLASS quirks</h3><p>Two lowercase f values, and 14 CLASS labels with a trailing space. The notebooks leave these as they are.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="customer results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/13_customer_tables.webp" srcset="assets/thumbs/13_customer_tables.webp 1280w, assets/screenshots/13_customer_tables.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Five customers, three stages" data-full="assets/screenshots/13_customer_tables.png" loading="lazy"></div>
+        <figcaption><h3>Five customers, three stages</h3><p>Mean fill and StandardScaler on a five-row customer table.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="customer results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/14_imputer_and_split.webp" srcset="assets/thumbs/14_imputer_and_split.webp 1280w, assets/screenshots/14_imputer_and_split.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="SimpleImputer and the split" data-full="assets/screenshots/14_imputer_and_split.png" loading="lazy"></div>
+        <figcaption><h3>SimpleImputer and the split</h3><p>Six-row example with a mean imputer and a 70/30 train/test split.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="customer results" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/15_regression_metrics.webp" srcset="assets/thumbs/15_regression_metrics.webp 1280w, assets/screenshots/15_regression_metrics.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="MAE and R²" data-full="assets/screenshots/15_regression_metrics.png" loading="lazy"></div>
+        <figcaption><h3>MAE and R²</h3><p>On this 50-row draw, MAE rises after cleaning and every R² is negative. Scaling does not change the cleaned numbers.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="source diabetes" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/16_imputation_source.webp" srcset="assets/thumbs/16_imputation_source.webp 1280w, assets/screenshots/16_imputation_source.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Mean and median fill" data-full="assets/screenshots/16_imputation_source.png" loading="lazy"></div>
+        <figcaption><h3>Mean and median fill</h3><p>The fillna calls in the diabetes notebook.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="source diabetes" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/17_scaler_source.webp" srcset="assets/thumbs/17_scaler_source.webp 1280w, assets/screenshots/17_scaler_source.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="StandardScaler source" data-full="assets/screenshots/17_scaler_source.png" loading="lazy"></div>
+        <figcaption><h3>StandardScaler source</h3><p>fit_transform on the mean-filled lab columns, then a DataFrame rounded to 4 decimals.</p></figcaption>
+      </figure>
+      <figure class="shot" data-tags="assignment" tabindex="0">
+        <div class="frame"><img src="assets/thumbs/18_group_report.webp" srcset="assets/thumbs/18_group_report.webp 1280w, assets/screenshots/18_group_report.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Group report" data-full="assets/screenshots/18_group_report.png" loading="lazy"></div>
+        <figcaption><h3>Group report</h3><p>Title page of the joint write-up with Abdulmanan (22I-2391).</p></figcaption>
+      </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="structure">
+      <div class="wrap">
+        <h2>Folder structure</h2>
+        <div class="tree"><pre>Data_Preprocessing/
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── .gitignore
+├── .nojekyll
+├── index.html
+├── assets/css  js  favicon.svg  og-image.png  screenshots/  thumbs/
+├── assignment/
+│   ├── Assignment_2_ML_for_Robotics_Spring_2026.pdf
+│   └── Report_22I-2327_22I-2391.pdf
+├── notebooks/
+│   ├── 01_customer_cleaning_and_scaling.ipynb
+│   └── 02_diabetes_cleaning_and_scaling.ipynb
+├── data/
+│   ├── diabetes_unclean.csv
+│   └── README.md</pre></div>
+      </div>
+    </section>
+
+    <section id="run">
+      <div class="wrap prose">
+        <h2>How to run</h2>
+        <pre>git clone https://github.com/rohaan2802/Data_Preprocessing.git
+cd Data_Preprocessing
+pip install -r requirements.txt
+jupyter notebook notebooks/02_diabetes_cleaning_and_scaling.ipynb
+jupyter notebook notebooks/01_customer_cleaning_and_scaling.ipynb</pre>
+        <p>Jupyter's working directory is the notebook folder, so the CSV path <code class="wrap">../data/diabetes_unclean.csv</code> resolves. Run the cells top to bottom. To preview this site locally, serve the repository root, for example with <code>python -m http.server</code>.</p>
+      </div>
+    </section>
+
+    <section id="license">
+      <div class="wrap prose">
+        <h2>License and author</h2>
+        <p>This repository is under the <a href="LICENSE">MIT License</a>. The assignment brief and the group report remain course documents. The diabetes CSV is the file I used for the assignment.</p>
+        <p><strong>Mohammad Rohaan</strong> — 22I-2327 · <a href="https://github.com/rohaan2802">https://github.com/rohaan2802</a>. Group report co-author: Abdulmanan, 22I-2391.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Data Preprocessing · FAST-NUCES Spring 2026</span>
+      <a href="https://github.com/rohaan2802/Data_Preprocessing">https://github.com/rohaan2802/Data_Preprocessing</a>
+    </div>
+  </footer>
+  <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
+
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button class="lb-close" id="lb-close" aria-label="Close">×</button>
+    <button class="lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+    <img id="lb-img" alt="">
+    <button class="lb-next" id="lb-next" aria-label="Next">›</button>
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+  <script src="assets/js/main.js" charset="utf-8"></script>
+</body>
+</html>
