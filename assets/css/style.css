@@ -303,18 +303,64 @@ tr:last-child td{border-bottom:0}
 .tree{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;overflow:auto}
 .tree pre{margin:0;border:0;background:transparent;padding:0;font-size:.98rem}
 
-footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer{padding:28px 0 96px;border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-right:84px;min-width:0}
+footer a,footer span{overflow-wrap:anywhere;word-break:break-word;max-width:100%;min-width:0}
 
 .to-top{
-  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
-  border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;
-  box-shadow:var(--shadow);display:grid;place-items:center;z-index:30;
-  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s, transform .2s;
+  position:fixed;
+  right:max(16px, env(safe-area-inset-right, 0px));
+  bottom:max(20px, env(safe-area-inset-bottom, 0px));
+  width:56px;height:56px;border-radius:50%;
+  border:2.5px solid #fff;
+  background:#c4295a; /* solid raspberry; white icon contrast is ~5.5:1 on both themes */
+  color:#fff;
+  cursor:pointer;
+  display:grid;place-items:center;
+  z-index:45;
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .2s, transform .2s, background-color .15s, box-shadow .15s;
+  box-shadow:0 0 0 3px #3b348c, 0 8px 24px rgba(22,20,31,.42);
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
 }
+.to-top svg{width:28px;height:28px;display:block;pointer-events:none}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{
+  background:#2e2870;
+  box-shadow:0 0 0 3px #3b348c, 0 10px 28px rgba(46,40,112,.5);
+  transform:translateY(-2px);
+}
+.to-top:focus{outline:none}
+.to-top:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:4px;
+  box-shadow:0 0 0 3px #3b348c, 0 0 0 8px #c4295a, 0 8px 24px rgba(22,20,31,.42);
+}
+.to-top:active{background:#9e2149;transform:translateY(0) scale(.96)}
+[data-theme="dark"] .to-top{
+  background:#c4295a;
+  border-color:#fff;
+  box-shadow:0 0 0 3px #b0acf0, 0 10px 28px rgba(0,0,0,.62);
+}
+[data-theme="dark"] .to-top:hover{
+  background:#3b348c;
+  box-shadow:0 0 0 3px #b0acf0, 0 10px 28px rgba(176,172,240,.4);
+}
+[data-theme="dark"] .to-top:focus-visible{
+  outline-color:#fff;
+  box-shadow:0 0 0 3px #b0acf0, 0 0 0 8px #c4295a, 0 10px 28px rgba(0,0,0,.62);
+}
+[data-theme="dark"] .to-top:active{background:#2e2870}
 @media (max-width:640px){
-  .to-top{right:14px;bottom:14px;width:42px;height:42px}
+  .to-top{
+    right:max(12px, env(safe-area-inset-right, 0px));
+    bottom:max(14px, env(safe-area-inset-bottom, 0px));
+    width:46px;height:46px;
+  }
+  .to-top svg{width:22px;height:22px}
+  footer{padding-bottom:88px}
+  footer .wrap{padding-right:66px}
   .hero{padding-bottom:28px}
   .stats{margin-bottom:12px}
   html{font-size:17px}
