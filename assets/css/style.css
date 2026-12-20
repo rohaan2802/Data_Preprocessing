@@ -101,10 +101,10 @@ nav a:hover,nav a.is-on{background:var(--card);text-decoration:none}
 .icon-btn:hover{border-color:var(--brand)}
 .menu-btn{display:none}
 #theme-toggle{padding:0}
-#theme-toggle svg{display:block;width:34px;height:34px}
+#theme-toggle svg{display:block;width:30px;height:30px}
 #theme-toggle .theme-sun,[data-theme="dark"] #theme-toggle .theme-moon{display:none}
 [data-theme="dark"] #theme-toggle .theme-sun{display:block}
-@media (min-width:1281px){#theme-toggle{margin-inline-start:4px}#theme-toggle svg{width:30px;height:30px}}
+@media (min-width:1281px){#theme-toggle{margin-inline-start:4px}}
 /* Larger nav labels need the hamburger sooner so the bar never wraps or overflows */
 @media (max-width:1280px){
   .bar{gap:9px}
