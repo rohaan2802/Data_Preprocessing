@@ -91,6 +91,9 @@
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top <= offset) active = index;
     });
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+      active = links.length - 1;
+    }
     links.forEach((link, index) => {
       link.classList.toggle('is-on', index === active);
       if (index === active) link.setAttribute('aria-current', 'location');
