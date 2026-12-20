@@ -8,7 +8,6 @@
     root.dataset.theme = value;
     const dark = value === 'dark';
     theme.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    theme.textContent = dark ? '☼' : '☾';
   }
   let savedTheme;
   try { savedTheme = localStorage.getItem('dp-theme'); } catch {}
