@@ -25,7 +25,7 @@
   const top = document.getElementById('to-top');
   const background = [document.getElementById('main'), document.querySelector('footer'), document.querySelector('.skip'), top];
   const links = [...menu.querySelectorAll('a')];
-  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const sections = [...document.querySelectorAll('#main section[id]')];
   let scrollPosition = 0;
   let menuOpen = false;
   let frame = 0;
@@ -87,19 +87,20 @@
     top.classList.toggle('show', shown);
     top.tabIndex = shown ? 0 : -1;
     const offset = header.offsetHeight + 32;
-    let active = -1;
-    sections.forEach((section, index) => {
-      if (section.getBoundingClientRect().top <= offset) active = index;
-    });
-    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
-      active = links.length - 1;
+    let currentSection;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= offset) currentSection = section;
     }
-    links.forEach((link, index) => {
-      link.classList.toggle('is-on', index === active);
-      if (index === active) link.setAttribute('aria-current', 'location');
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+      currentSection = sections.at(-1);
+    }
+    const active = currentSection && links.find(link => link.hash === `#${currentSection.id}`);
+    links.forEach(link => {
+      link.classList.toggle('is-on', link === active);
+      if (link === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-    return links[active];
+    return active;
   }
   window.addEventListener('scroll', () => {
     if (frame) return;
