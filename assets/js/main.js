@@ -113,6 +113,36 @@
     window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   });
 
+  const commands = document.getElementById('setup-commands');
+  const copyStatus = document.getElementById('command-copy-status');
+  let copiedTimer;
+  function showCopied() {
+    clearTimeout(copiedTimer);
+    copyStatus.textContent = 'Copied';
+    copiedTimer = setTimeout(() => { copyStatus.textContent = ''; }, 3000);
+  }
+  document.getElementById('copy-commands').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(commands.textContent.trim());
+      showCopied();
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(commands);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try {
+        if (document.execCommand('copy')) {
+          selection.removeAllRanges();
+          showCopied();
+          return;
+        }
+      } catch {}
+      clearTimeout(copiedTimer);
+      copyStatus.textContent = 'Commands selected. Press Ctrl+C or use Copy.';
+    }
+  });
+
   const shots = [...document.querySelectorAll('.shot')];
   const filters = [...document.querySelectorAll('.filter')];
   const search = document.getElementById('shot-search');

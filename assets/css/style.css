@@ -340,11 +340,20 @@ tr:last-child td{border-bottom:0}
 .audit-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-bottom:20px}
 #audit caption{text-align:left;padding:12px 14px;font-weight:700}
 
+/* Setup commands */
+.command-block{border:1px solid var(--line);border-radius:12px;background:var(--code);overflow:hidden}
+.command-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.command-status{color:var(--muted);font-size:.82rem}
+.command-toolbar button{min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--brand-2);font:inherit;font-weight:700;cursor:pointer}
+.command-toolbar button:hover{border-color:var(--brand);background:var(--card)}
+.command-toolbar button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.command-block pre{margin:0;border:0;border-radius:0}
+
 /* Structure tree */
 .tree{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;overflow:auto}
 .tree pre{margin:0;border:0;background:transparent;padding:0;font-size:.98rem}
 
-footer{padding:28px 0 96px;border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
+footer{padding:24px 0 max(24px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--muted);font-size:1rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-right:84px;min-width:0}
 footer a,footer span{overflow-wrap:anywhere;word-break:break-word;max-width:100%;min-width:0}
 
@@ -402,7 +411,7 @@ footer a,footer span{overflow-wrap:anywhere;word-break:break-word;max-width:100%
     width:50px;height:50px;
   }
   .to-top svg{width:22px;height:22px}
-  footer{padding-bottom:88px}
+  footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
   footer .wrap{padding-right:66px}
   .hero{padding-bottom:28px}
   .stats{margin-bottom:12px}

@@ -506,12 +506,18 @@ df_Median = df.fillna(df.median(numeric_only=True))</pre>
     <section id="run">
       <div class="wrap prose">
         <h2>How to run</h2>
-        <pre>git clone https://github.com/rohaan2802/Data_Preprocessing.git
+        <div class="command-block">
+          <div class="command-toolbar">
+            <span class="command-status" id="command-copy-status" role="status"></span>
+            <button id="copy-commands" type="button" aria-label="Copy setup commands">Copy</button>
+          </div>
+          <pre id="setup-commands">git clone https://github.com/rohaan2802/Data_Preprocessing.git
 cd Data_Preprocessing
 pip install -r requirements.txt
 jupyter notebook notebooks/02_diabetes_cleaning_and_scaling.ipynb
 jupyter notebook notebooks/01_customer_cleaning_and_scaling.ipynb
 python scripts/check_preprocessing.py</pre>
+        </div>
         <p>Jupyter's working directory is the notebook folder, so the CSV path <code class="wrap">../data/diabetes_unclean.csv</code> resolves. Run the cells top to bottom. The audit runs separately from the repository root. Add <code>--render-gallery</code> to regenerate screenshots 19–24. To preview this site locally, serve the repository root, for example with <code>python -m http.server</code>.</p>
       </div>
     </section>
