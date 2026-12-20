@@ -104,7 +104,7 @@ nav a:hover,nav a.is-on{background:var(--card);text-decoration:none}
 /* Larger nav labels need the hamburger sooner so the bar never wraps or overflows */
 @media (max-width:1280px){
   .bar{gap:9px}
-  #theme-toggle{font-size:28px;line-height:1}
+  #theme-toggle{font-size:30px;line-height:1}
   .menu-btn{display:grid;margin-left:auto}
   nav{
     display:none;position:absolute;inset:100% 0 auto;
