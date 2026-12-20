@@ -343,6 +343,7 @@ tr:last-child td{border-bottom:0}
 /* Setup commands */
 .command-block{border:1px solid var(--line);border-radius:12px;background:var(--code);overflow:hidden}
 .command-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.command-label{margin-inline-end:auto;font-weight:700;font-size:18px}
 .command-status{color:var(--muted);font-size:.82rem}
 .command-toolbar button{min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--brand-2);font:inherit;font-weight:700;cursor:pointer}
 .command-toolbar button:hover{border-color:var(--brand);background:var(--card)}
