@@ -42,16 +42,18 @@
   }
   function setMenu(open, restoreFocus = true) {
     if (open === menuOpen) return;
+    const currentLink = open ? updateScrollControls() || links[0] : null;
     menuOpen = open;
     if (open) lockPage();
+    header.classList.toggle('menu-open', open);
     menu.classList.toggle('open', open);
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menuButton.textContent = open ? '×' : '☰';
     background.forEach(element => { element.inert = open; });
     if (open) {
-      menu.scrollTop = 0;
-      links[0].focus({ preventScroll: true });
+      currentLink.focus({ preventScroll: true });
+      menu.scrollTop = Math.max(0, currentLink.offsetTop - (menu.clientHeight - currentLink.offsetHeight) / 2);
     } else {
       unlockPage();
       if (restoreFocus) menuButton.focus({ preventScroll: true });
@@ -94,6 +96,7 @@
       if (index === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    return links[active];
   }
   window.addEventListener('scroll', () => {
     if (frame) return;
