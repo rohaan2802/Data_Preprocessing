@@ -9,3 +9,5 @@ diabetes_unclean.csv is the table used by [notebooks/02_diabetes_cleaning_and_sc
 - **Notes I found while inspecting the file:** Gender has two lowercase `f` values next to 437 F and 570 M. CLASS uses Y / N / P, and 14 of those labels have a trailing space (Y  13 times, N  once). ID is not unique (800 distinct values in 1,009 rows). The notebooks do not tidy those categorical issues; they focus on numeric imputation and scaling.
 
 The assignment asked for a dataset of at least 1,000 rows and 4 columns. This file meets that.
+
+Run `python scripts/check_preprocessing.py` from the repository root to reproduce the missingness and category audit. The category counts strip class padding for reporting. The CSV itself stays unchanged.

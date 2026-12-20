@@ -26,11 +26,14 @@
       <nav id="site-nav" aria-label="Primary">
         <a href="#links">Links</a>
         <a href="#overview">Overview</a>
+        <a href="#notebooks">Notebooks</a>
         <a href="#dataset">Dataset</a>
         <a href="#steps">Steps</a>
         <a href="#results">Results</a>
+        <a href="#audit">Audit</a>
         <a href="#gallery">Screenshots</a>
         <a href="#structure">Structure</a>
+        <a href="#run">Run</a>
       </nav>
       <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">&#9776;</button>
       <button class="icon-btn" id="theme-toggle" aria-label="Switch theme">&#9789;</button>
@@ -104,6 +107,16 @@
         <p>I did that on <code>diabetes_unclean.csv</code> — 1,009 rows, 14 columns, 15 missing cells — in <code class="wrap">notebooks/02_diabetes_cleaning_and_scaling.ipynb</code>. A second notebook, <code class="wrap">notebooks/01_customer_cleaning_and_scaling.ipynb</code>, uses a tiny customer table so I could practise <code>SimpleImputer</code>, a train/test split, and a linear regression that reports MAE and R². The group report is a joint write-up with Abdulmanan (22I-2391). The notebooks here are my local copies.</p>
         <p>The numbers on this page come from re-running both notebooks (Python 3.14.7, pandas 2.3.3, scikit-learn 1.9.1). They match the outputs that were already stored in the files. I have not rounded anything to look tidier than it was.</p>
         <p>The PDF is headed Assignment# 01 (CLO-1), the filename is Asg-2, and the report says Assignment 02. I followed the six preprocessing bullets on the page. The written Q1 about core ML ideas and robotics is not in this repository.</p>
+      </div>
+    </section>
+
+    <section id="notebooks">
+      <div class="wrap prose">
+        <h2>Notebooks</h2>
+        <ul>
+          <li><a href="notebooks/01_customer_cleaning_and_scaling.ipynb">Customer cleaning and scaling</a> covers imputation, scaling and an introductory regression comparison.</li>
+          <li><a href="notebooks/02_diabetes_cleaning_and_scaling.ipynb">Diabetes cleaning and scaling</a> covers missing values, mean and median fills, and standardization.</li>
+        </ul>
       </div>
     </section>
 
@@ -273,7 +286,7 @@ df_Median = df.fillna(df.median(numeric_only=True))</pre>
         <div class="grid g-2" style="margin-bottom:8px">
           <article class="card">
             <h3>The diabetes pipeline does what the brief asked</h3>
-            <p>A 1,009-row file, 15 holes found and filled two ways, nine lab columns scaled to mean ≈ 0 and std ≈ 1, and three snapshot tables. That is a–f.</p>
+            <p>A 1,009-row file, 15 holes found and filled two ways, nine lab columns scaled to mean ≈ 0 and std ≈ 1, and three snapshot tables. That covers assignment items <span class="no-wrap">(a)–(f)</span>.</p>
           </article>
           <article class="card">
             <h3>Median is the better story on this file</h3>
@@ -306,92 +319,160 @@ df_Median = df.fillna(df.median(numeric_only=True))</pre>
       </div>
     </section>
 
+    <section id="audit">
+      <div class="wrap prose">
+        <h2>Data Audit and Held-out Evaluation</h2>
+        <p>The diabetes notebook standardizes the full table to demonstrate preprocessing. The evaluation below instead uses synthetic customer data and fits each preprocessing step on the training split.</p>
+        <div class="audit-cards">
+          <article class="card"><h3>Raw diabetes CSV</h3><p>1,009 rows, 14 columns and 15 missing numeric cells. The audit also flags repeated IDs, lowercase gender labels and class labels with trailing spaces.</p><a href="data/README.md">Dataset notes</a></article>
+          <article class="card"><h3>Fill and scale</h3><p>Mean and median imputation remove the 15 numeric gaps. StandardScaler is applied to nine measurement columns from the mean-filled table.</p><a href="#gallery">View scaling checks</a></article>
+          <article class="card"><h3>Customer holdout</h3><p>One row with an unobserved target is excluded. All three comparisons use the same 39 training and 10 test rows. The preprocessing pipeline fits on training inputs only.</p><a href="scripts/check_preprocessing.py">Audit source</a></article>
+        </div>
+        <div class="table-wrap"><table><caption>Customer test results on one fixed split</caption><thead><tr><th scope="col">Preprocessing</th><th scope="col">MAE</th><th scope="col">R²</th></tr></thead><tbody>
+          <tr><td>Zero fill</td><td>30.5412</td><td>−0.0333</td></tr>
+          <tr><td>Train mean</td><td>30.4841</td><td>−0.0210</td></tr>
+          <tr><td>Train mean + scaling</td><td>30.4841</td><td>−0.0210</td></tr>
+        </tbody></table></div>
+        <p>Negative test R² on this small synthetic sample indicates poor generalization. Mean imputation and mean imputation with scaling have matching results for ordinary least squares here. The diabetes notebook does not train a clinical model.</p>
+      </div>
+    </section>
+
     <section id="gallery">
       <div class="wrap">
         <h2>Screenshots</h2>
-        <p class="sub">Eighteen snapshots, all 1400×900. They sit one to a row on a phone, two on a tablet, and three on a desktop, with an even gap between them. Click any image to enlarge it, and use the arrow keys to move between them.</p>
+        <p class="sub">Browse 24 assignment, notebook and audit snapshots. Open a screenshot to zoom, use the side arrows to navigate, or pinch and pan on a touch screen.</p>
         <div class="filters">
-          <button class="filter is-on" data-filter="all" type="button">All</button>
-          <button class="filter" data-filter="diabetes" type="button">Diabetes</button>
-          <button class="filter" data-filter="customer" type="button">Customer</button>
-          <button class="filter" data-filter="results" type="button">Results</button>
-          <button class="filter" data-filter="source" type="button">Source</button>
-          <button class="filter" data-filter="assignment" type="button">Assignment</button>
-          <button class="filter" data-filter="structure" type="button">Structure</button>
-          <label class="search"><span aria-hidden="true">Q</span><input id="shot-search" type="search" placeholder="Search screenshots…"></label>
+          <button class="filter is-on" data-filter="all" type="button" aria-pressed="true">All</button>
+          <button class="filter" data-filter="diabetes" type="button" aria-pressed="false">Diabetes</button>
+          <button class="filter" data-filter="customer" type="button" aria-pressed="false">Customer</button>
+          <button class="filter" data-filter="results" type="button" aria-pressed="false">Results</button>
+          <button class="filter" data-filter="source" type="button" aria-pressed="false">Source</button>
+          <button class="filter" data-filter="assignment" type="button" aria-pressed="false">Assignment</button>
+          <button class="filter" data-filter="structure" type="button" aria-pressed="false">Structure</button>
+          <button class="filter" data-filter="audit" type="button" aria-pressed="false">Audit</button>
+          <label class="search"><input id="shot-search" type="search" aria-label="Search screenshots" placeholder="Search screenshots"></label>
         </div>
+        <p id="gallery-count" role="status">24 screenshots</p>
         <div class="gallery">
-      <figure class="shot" data-tags="structure" tabindex="0">
+      <figure class="shot" data-tags="structure">
         <div class="frame"><img src="assets/thumbs/01_repository_structure.webp" srcset="assets/thumbs/01_repository_structure.webp 1280w, assets/screenshots/01_repository_structure.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Repository folder structure" data-full="assets/screenshots/01_repository_structure.png" loading="lazy"></div>
         <figcaption><h3>Repository folder structure</h3><p>The layout after I grouped assignment files, notebooks, data and the website.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Repository folder structure"></button>
       </figure>
-      <figure class="shot" data-tags="assignment" tabindex="0">
+      <figure class="shot" data-tags="assignment">
         <div class="frame"><img src="assets/thumbs/02_assignment_brief.webp" srcset="assets/thumbs/02_assignment_brief.webp 1280w, assets/screenshots/02_assignment_brief.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Assignment brief" data-full="assets/screenshots/02_assignment_brief.png" loading="lazy"></div>
         <figcaption><h3>Assignment brief</h3><p>The one-page ML for Robotics brief: a dataset of at least 1,000 rows, mean and median fill, then scale.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Assignment brief"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/03_diabetes_raw_preview.webp" srcset="assets/thumbs/03_diabetes_raw_preview.webp 1280w, assets/screenshots/03_diabetes_raw_preview.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Raw diabetes table" data-full="assets/screenshots/03_diabetes_raw_preview.png" loading="lazy"></div>
         <figcaption><h3>Raw diabetes table</h3><p>First rows of diabetes_unclean.csv: 1,009 rows, 14 columns.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Raw diabetes table"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/04_missing_values.webp" srcset="assets/thumbs/04_missing_values.webp 1280w, assets/screenshots/04_missing_values.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Fifteen missing cells" data-full="assets/screenshots/04_missing_values.png" loading="lazy"></div>
         <figcaption><h3>Fifteen missing cells</h3><p>Per-column missing counts. Total 15, each in a different row.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Fifteen missing cells"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/05_descriptive_stats.webp" srcset="assets/thumbs/05_descriptive_stats.webp 1280w, assets/screenshots/05_descriptive_stats.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Descriptive statistics" data-full="assets/screenshots/05_descriptive_stats.png" loading="lazy"></div>
         <figcaption><h3>Descriptive statistics</h3><p>Creatinine maxes at 800 (median 60) and VLDL at 35 (median 0.9).</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Descriptive statistics"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/06_mean_vs_median.webp" srcset="assets/thumbs/06_mean_vs_median.webp 1280w, assets/screenshots/06_mean_vs_median.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Mean versus median fill" data-full="assets/screenshots/06_mean_vs_median.png" loading="lazy"></div>
         <figcaption><h3>Mean versus median fill</h3><p>Both fills reach 0 remaining NaNs. Cr and VLDL show why the median is safer.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Mean versus median fill"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/07_scaled_head.webp" srcset="assets/thumbs/07_scaled_head.webp 1280w, assets/screenshots/07_scaled_head.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="First scaled rows" data-full="assets/screenshots/07_scaled_head.png" loading="lazy"></div>
         <figcaption><h3>First scaled rows</h3><p>StandardScaler on the nine lab and BMI columns, rounded to 4 decimals.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open First scaled rows"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/08_before_cleaning.webp" srcset="assets/thumbs/08_before_cleaning.webp 1280w, assets/screenshots/08_before_cleaning.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Before cleaning" data-full="assets/screenshots/08_before_cleaning.png" loading="lazy"></div>
         <figcaption><h3>Before cleaning</h3><p>First 10 raw rows, including the original 14 columns.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Before cleaning"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/09_after_cleaning.webp" srcset="assets/thumbs/09_after_cleaning.webp 1280w, assets/screenshots/09_after_cleaning.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="After cleaning" data-full="assets/screenshots/09_after_cleaning.png" loading="lazy"></div>
         <figcaption><h3>After cleaning</h3><p>First 10 rows of the mean-filled numeric columns that go on to be scaled.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open After cleaning"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/10_after_scaling.webp" srcset="assets/thumbs/10_after_scaling.webp 1280w, assets/screenshots/10_after_scaling.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="After scaling" data-full="assets/screenshots/10_after_scaling.png" loading="lazy"></div>
         <figcaption><h3>After scaling</h3><p>The same 10 rows as z-scores, mean near 0 and std near 1.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open After scaling"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/11_scaled_summary.webp" srcset="assets/thumbs/11_scaled_summary.webp 1280w, assets/screenshots/11_scaled_summary.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Scaled summary" data-full="assets/screenshots/11_scaled_summary.png" loading="lazy"></div>
         <figcaption><h3>Scaled summary</h3><p>Every scaled column sits at mean ≈ 0 and population std ≈ 1.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Scaled summary"></button>
       </figure>
-      <figure class="shot" data-tags="diabetes results" tabindex="0">
+      <figure class="shot" data-tags="diabetes results">
         <div class="frame"><img src="assets/thumbs/12_data_quality.webp" srcset="assets/thumbs/12_data_quality.webp 1280w, assets/screenshots/12_data_quality.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Gender and CLASS quirks" data-full="assets/screenshots/12_data_quality.png" loading="lazy"></div>
         <figcaption><h3>Gender and CLASS quirks</h3><p>Two lowercase f values, and 14 CLASS labels with a trailing space. The notebooks leave these as they are.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Gender and CLASS quirks"></button>
       </figure>
-      <figure class="shot" data-tags="customer results" tabindex="0">
+      <figure class="shot" data-tags="customer results">
         <div class="frame"><img src="assets/thumbs/13_customer_tables.webp" srcset="assets/thumbs/13_customer_tables.webp 1280w, assets/screenshots/13_customer_tables.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Five customers, three stages" data-full="assets/screenshots/13_customer_tables.png" loading="lazy"></div>
         <figcaption><h3>Five customers, three stages</h3><p>Mean fill and StandardScaler on a five-row customer table.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Five customers, three stages"></button>
       </figure>
-      <figure class="shot" data-tags="customer results" tabindex="0">
+      <figure class="shot" data-tags="customer results">
         <div class="frame"><img src="assets/thumbs/14_imputer_and_split.webp" srcset="assets/thumbs/14_imputer_and_split.webp 1280w, assets/screenshots/14_imputer_and_split.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="SimpleImputer and the split" data-full="assets/screenshots/14_imputer_and_split.png" loading="lazy"></div>
         <figcaption><h3>SimpleImputer and the split</h3><p>Six-row example with a mean imputer and a 70/30 train/test split.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open SimpleImputer and the split"></button>
       </figure>
-      <figure class="shot" data-tags="customer results" tabindex="0">
+      <figure class="shot" data-tags="customer results">
         <div class="frame"><img src="assets/thumbs/15_regression_metrics.webp" srcset="assets/thumbs/15_regression_metrics.webp 1280w, assets/screenshots/15_regression_metrics.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="MAE and R²" data-full="assets/screenshots/15_regression_metrics.png" loading="lazy"></div>
         <figcaption><h3>MAE and R²</h3><p>On this 50-row draw, MAE rises after cleaning and every R² is negative. Scaling does not change the cleaned numbers.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open MAE and R²"></button>
       </figure>
-      <figure class="shot" data-tags="source diabetes" tabindex="0">
+      <figure class="shot" data-tags="source diabetes">
         <div class="frame"><img src="assets/thumbs/16_imputation_source.webp" srcset="assets/thumbs/16_imputation_source.webp 1280w, assets/screenshots/16_imputation_source.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Mean and median fill" data-full="assets/screenshots/16_imputation_source.png" loading="lazy"></div>
         <figcaption><h3>Mean and median fill</h3><p>The fillna calls in the diabetes notebook.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Mean and median fill"></button>
       </figure>
-      <figure class="shot" data-tags="source diabetes" tabindex="0">
+      <figure class="shot" data-tags="source diabetes">
         <div class="frame"><img src="assets/thumbs/17_scaler_source.webp" srcset="assets/thumbs/17_scaler_source.webp 1280w, assets/screenshots/17_scaler_source.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="StandardScaler source" data-full="assets/screenshots/17_scaler_source.png" loading="lazy"></div>
         <figcaption><h3>StandardScaler source</h3><p>fit_transform on the mean-filled lab columns, then a DataFrame rounded to 4 decimals.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open StandardScaler source"></button>
       </figure>
-      <figure class="shot" data-tags="assignment" tabindex="0">
+      <figure class="shot" data-tags="assignment">
         <div class="frame"><img src="assets/thumbs/18_group_report.webp" srcset="assets/thumbs/18_group_report.webp 1280w, assets/screenshots/18_group_report.png 1400w" sizes="(max-width:767px) 94vw, (max-width:1023px) 46vw, 30vw" width="1280" height="823" alt="Group report" data-full="assets/screenshots/18_group_report.png" loading="lazy"></div>
         <figcaption><h3>Group report</h3><p>Title page of the joint write-up with Abdulmanan (22I-2391).</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Group report"></button>
+      </figure>
+      <figure class="shot" data-tags="diabetes audit">
+        <div class="frame"><img src="assets/thumbs/19_missing_cells_by_feature.webp" width="1280" height="823" alt="Missing numeric cells by column" data-full="assets/screenshots/19_missing_cells_by_feature.png" loading="lazy" decoding="async"></div>
+        <figcaption><h3>Missing numeric cells by column</h3><p>Counts of missing entries across the numeric columns.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Missing numeric cells by column"></button>
+      </figure>
+      <figure class="shot" data-tags="diabetes audit">
+        <div class="frame"><img src="assets/thumbs/20_imputation_statistics.webp" width="1280" height="823" alt="Mean and median fill values" data-full="assets/screenshots/20_imputation_statistics.png" loading="lazy" decoding="async"></div>
+        <figcaption><h3>Mean and median fill values</h3><p>Compare the observed statistics used to fill gaps in each affected column.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Mean and median fill values"></button>
+      </figure>
+      <figure class="shot" data-tags="diabetes results audit">
+        <div class="frame"><img src="assets/thumbs/21_scaling_checks.webp" width="1280" height="823" alt="StandardScaler output checks" data-full="assets/screenshots/21_scaling_checks.png" loading="lazy" decoding="async"></div>
+        <figcaption><h3>StandardScaler output checks</h3><p>The nine scaled numeric features have mean near zero and population standard deviation near one.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open StandardScaler output checks"></button>
+      </figure>
+      <figure class="shot" data-tags="diabetes audit">
+        <div class="frame"><img src="assets/thumbs/22_categorical_audit.webp" width="1280" height="823" alt="Categorical and identifier audit" data-full="assets/screenshots/22_categorical_audit.png" loading="lazy" decoding="async"></div>
+        <figcaption><h3>Categorical and identifier audit</h3><p>Class whitespace, gender casing and repeated IDs in the raw data.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Categorical and identifier audit"></button>
+      </figure>
+      <figure class="shot" data-tags="customer audit">
+        <div class="frame"><img src="assets/thumbs/23_customer_split.webp" width="1280" height="823" alt="Customer evaluation split" data-full="assets/screenshots/23_customer_split.png" loading="lazy" decoding="async"></div>
+        <figcaption><h3>Customer evaluation split</h3><p>One missing target is excluded, leaving 39 training and 10 held-out rows.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Customer evaluation split"></button>
+      </figure>
+      <figure class="shot" data-tags="customer results audit">
+        <div class="frame"><img src="assets/thumbs/24_heldout_regression_metrics.webp" width="1280" height="823" alt="Held-out customer regression" data-full="assets/screenshots/24_heldout_regression_metrics.png" loading="lazy" decoding="async"></div>
+        <figcaption><h3>Held-out customer regression</h3><p>Compare three preprocessing choices on one untouched test split.</p></figcaption>
+        <button class="shot-open" type="button" aria-label="Open Held-out customer regression"></button>
       </figure>
         </div>
       </div>
@@ -416,7 +497,9 @@ df_Median = df.fillna(df.median(numeric_only=True))</pre>
 │   └── 02_diabetes_cleaning_and_scaling.ipynb
 ├── data/
 │   ├── diabetes_unclean.csv
-│   └── README.md</pre></div>
+│   └── README.md
+└── scripts/
+    └── check_preprocessing.py</pre></div>
       </div>
     </section>
 
@@ -427,8 +510,9 @@ df_Median = df.fillna(df.median(numeric_only=True))</pre>
 cd Data_Preprocessing
 pip install -r requirements.txt
 jupyter notebook notebooks/02_diabetes_cleaning_and_scaling.ipynb
-jupyter notebook notebooks/01_customer_cleaning_and_scaling.ipynb</pre>
-        <p>Jupyter's working directory is the notebook folder, so the CSV path <code class="wrap">../data/diabetes_unclean.csv</code> resolves. Run the cells top to bottom. To preview this site locally, serve the repository root, for example with <code>python -m http.server</code>.</p>
+jupyter notebook notebooks/01_customer_cleaning_and_scaling.ipynb
+python scripts/check_preprocessing.py</pre>
+        <p>Jupyter's working directory is the notebook folder, so the CSV path <code class="wrap">../data/diabetes_unclean.csv</code> resolves. Run the cells top to bottom. The audit runs separately from the repository root. Add <code>--render-gallery</code> to regenerate screenshots 19–24. To preview this site locally, serve the repository root, for example with <code>python -m http.server</code>.</p>
       </div>
     </section>
 
@@ -447,20 +531,32 @@ jupyter notebook notebooks/01_customer_cleaning_and_scaling.ipynb</pre>
       <a href="https://github.com/rohaan2802/Data_Preprocessing">https://github.com/rohaan2802/Data_Preprocessing</a>
     </div>
   </footer>
-  <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+  <button type="button" class="to-top" id="to-top" tabindex="-1" aria-label="Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" d="M6 14.5 12 8.5 18 14.5"/>
-      <path fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" d="M12 9v8"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" d="M6.5 11.5 12 6 17.5 11.5"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" d="M12 6.5v12"/>
     </svg>
   </button>
 
-  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
-    <button class="lb-close" id="lb-close" aria-label="Close">×</button>
-    <button class="lb-prev" id="lb-prev" aria-label="Previous">‹</button>
-    <img id="lb-img" alt="">
-    <button class="lb-next" id="lb-next" aria-label="Next">›</button>
-    <p class="lb-cap" id="lb-cap"></p>
-  </div>
+  <dialog id="lightbox" aria-label="Screenshot viewer">
+    <div class="lb-toolbar">
+      <div class="lb-zoom" role="group" aria-label="Screenshot zoom">
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-reset" aria-label="Reset zoom">100%</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <button type="button" id="lb-close" aria-label="Close screenshot" autofocus>×</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" id="lb-prev" aria-label="Previous screenshot">‹</button>
+      <div class="lb-viewport">
+        <div class="lb-canvas"></div>
+        <p class="lb-status" role="status" hidden></p>
+      </div>
+      <button type="button" id="lb-next" aria-label="Next screenshot">›</button>
+    </div>
+    <p class="lb-cap" id="lb-cap" aria-live="polite"></p>
+  </dialog>
   <script src="assets/js/main.js" charset="utf-8"></script>
 </body>
 </html>

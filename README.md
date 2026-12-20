@@ -37,13 +37,14 @@ The live page is this repository's `index.html`. After these files are pushed an
 6. [What I did — customer notebook](#what-i-did--customer-notebook)
 7. [Results](#results)
 8. [What I take from this](#what-i-take-from-this)
-9. [Folder structure](#folder-structure)
-10. [How to run](#how-to-run)
-11. [Tech stack](#tech-stack)
-12. [Screenshots](#screenshots)
-13. [Known limitations](#known-limitations)
-14. [License](#license)
-15. [Author](#author)
+9. [Data Audit and Held-out Evaluation](#data-audit-and-held-out-evaluation)
+10. [Folder structure](#folder-structure)
+11. [How to run](#how-to-run)
+12. [Tech stack](#tech-stack)
+13. [Screenshots](#screenshots)
+14. [Known limitations](#known-limitations)
+15. [License](#license)
+16. [Author](#author)
 
 ---
 
@@ -223,7 +224,7 @@ MAE goes **up** after a mean fill, and every R² is **below zero**. Age and Inco
 
 ## What I take from this
 
-**The diabetes pipeline does what the brief asked.** A 1,009-row file, 15 holes found and filled two ways, nine lab columns scaled to mean ≈ 0 and std ≈ 1, and three snapshot tables. That is a–f.
+**The diabetes pipeline does what the brief asked.** A 1,009-row file, 15 holes found and filled two ways, nine lab columns scaled to mean ≈ 0 and std ≈ 1, and three snapshot tables. That covers assignment items (a) through (f).
 
 **Median is the better story on this file.** Both fills reach 0, but Cr and VLDL are skewed. The mean fill for Cr is 68.973 against a median of 60; for VLDL it is 1.851 against 0.9. I would say “median” if asked which one to keep.
 
@@ -232,6 +233,23 @@ MAE goes **up** after a mean fill, and every R² is **below zero**. Age and Inco
 **Scaling is not a magic improvement.** For OLS with an intercept, z-scoring the features cannot change MAE or R², and in this notebook it does not. Scaling matters for models that care about distance or step size, which this regression is not.
 
 The caveats that go with those points — leaked scaler fits, the 0-fill on the target, the dropped AGE column, and the bits I did not tidy — are listed under [Known limitations](#known-limitations).
+
+---
+
+## Data Audit and Held-out Evaluation
+
+Run `python scripts/check_preprocessing.py` from the repository root to reproduce the checks. Use `--render-gallery` to regenerate panels 19–24 and their WebP thumbnails.
+
+- **Diabetes CSV.** The audit reproduces the **1,009 rows**, **14 columns** and **15 missing numeric cells**. Mean and median fills leave no numeric gaps. The nine exploratory features have mean near zero and population standard deviation near one after scaling. The audit also counts repeated IDs and label-format differences without changing the input CSV.
+- **Customer data.** The archived notebook fits some preprocessing steps before the split and fills an unobserved target. The separate audit excludes that row, uses a fixed **39 train / 10 test** split and fits imputation and scaling inside each training pipeline. Every comparison scores the same observed test targets.
+
+| Customer preprocessing | Test MAE | Test R² |
+|---|---:|---:|
+| Zero fill | 30.5412 | −0.0333 |
+| Training mean | 30.4841 | −0.0210 |
+| Training mean and scaling | 30.4841 | −0.0210 |
+
+These results describe one small synthetic holdout. Negative R² indicates poor generalization. With ordinary least squares and an intercept, rescaling the same inputs leaves these predictions effectively unchanged. The diabetes notebook contains no clinical prediction model.
 
 ---
 
@@ -250,7 +268,7 @@ Data_Preprocessing/
 │   ├── js/main.js
 │   ├── favicon.svg
 │   ├── og-image.png
-│   ├── screenshots/            # 18 shots, all 1400×900
+│   ├── screenshots/            # 24 shots, all 1400×900
 │   └── thumbs/                 # 1280×823 WebP
 ├── assignment/
 │   ├── Assignment_2_ML_for_Robotics_Spring_2026.pdf
@@ -261,6 +279,8 @@ Data_Preprocessing/
 ├── data/
 │   ├── diabetes_unclean.csv
 │   └── README.md
+└── scripts/
+    └── check_preprocessing.py
 ```
 
 ---
@@ -273,6 +293,7 @@ cd Data_Preprocessing
 pip install -r requirements.txt
 jupyter notebook notebooks/02_diabetes_cleaning_and_scaling.ipynb
 jupyter notebook notebooks/01_customer_cleaning_and_scaling.ipynb
+python scripts/check_preprocessing.py
 ```
 
 Jupyter's working directory is the folder that contains the notebook, so the diabetes file is read as `../data/diabetes_unclean.csv`. Run the cells from top to bottom. There is no training checkpoint and no extra download.
@@ -291,77 +312,114 @@ Python 3 and Jupyter. pandas for the tables, numpy for the synthetic customers, 
 
 Every image is 1400×900, shown here at width 900 — the same display width I use in my other course READMEs, which matches GitHub’s content column. The shots themselves are drawn with large type and tight framing so the tables and numbers stay readable at that width.
 
-#### 01 · Repository folder structure
+### 01 · Repository folder structure
 
-<p align="center"><img src="assets/screenshots/01_repository_structure.png" alt="Repository folder structure" width="900"></p>
+<p align="left"><img src="assets/screenshots/01_repository_structure.png" alt="Repository folder structure" width="900"></p>
 
-#### 02 · Assignment brief
+### 02 · Assignment brief
 
-<p align="center"><img src="assets/screenshots/02_assignment_brief.png" alt="Assignment brief, page 1" width="900"></p>
+<p align="left"><img src="assets/screenshots/02_assignment_brief.png" alt="Assignment brief, page 1" width="900"></p>
 
-#### 03 · First rows of diabetes_unclean.csv
+### 03 · First rows of diabetes_unclean.csv
 
-<p align="center"><img src="assets/screenshots/03_diabetes_raw_preview.png" alt="First rows of the diabetes CSV" width="900"></p>
+<p align="left"><img src="assets/screenshots/03_diabetes_raw_preview.png" alt="First rows of the diabetes CSV" width="900"></p>
 
-#### 04 · Fifteen missing cells, by column
+### 04 · Fifteen missing cells, by column
 
-<p align="center"><img src="assets/screenshots/04_missing_values.png" alt="Fifteen missing cells by column" width="900"></p>
+<p align="left"><img src="assets/screenshots/04_missing_values.png" alt="Fifteen missing cells by column" width="900"></p>
 
-#### 05 · Descriptive statistics, with creatinine and VLDL callouts
+### 05 · Descriptive statistics, with creatinine and VLDL callouts
 
-<p align="center"><img src="assets/screenshots/05_descriptive_stats.png" alt="Descriptive statistics and outliers" width="900"></p>
+<p align="left"><img src="assets/screenshots/05_descriptive_stats.png" alt="Descriptive statistics and outliers" width="900"></p>
 
-#### 06 · Mean versus median fill, both reaching zero missing values
+### 06 · Mean versus median fill, both reaching zero missing values
 
-<p align="center"><img src="assets/screenshots/06_mean_vs_median.png" alt="Mean and median fill values" width="900"></p>
+<p align="left"><img src="assets/screenshots/06_mean_vs_median.png" alt="Mean and median fill values" width="900"></p>
 
-#### 07 · First rows after StandardScaler
+### 07 · First rows after StandardScaler
 
-<p align="center"><img src="assets/screenshots/07_scaled_head.png" alt="First scaled z-score rows" width="900"></p>
+<p align="left"><img src="assets/screenshots/07_scaled_head.png" alt="First scaled z-score rows" width="900"></p>
 
-#### 08 · Before cleaning (first 10 rows)
+### 08 · Before cleaning (first 10 rows)
 
-<p align="center"><img src="assets/screenshots/08_before_cleaning.png" alt="Raw ten-row table before cleaning" width="900"></p>
+<p align="left"><img src="assets/screenshots/08_before_cleaning.png" alt="Raw ten-row table before cleaning" width="900"></p>
 
-#### 09 · After mean fill (first 10 rows of the nine scaled columns)
+### 09 · After mean fill (first 10 rows of the nine scaled columns)
 
-<p align="center"><img src="assets/screenshots/09_after_cleaning.png" alt="Ten-row table after mean fill" width="900"></p>
+<p align="left"><img src="assets/screenshots/09_after_cleaning.png" alt="Ten-row table after mean fill" width="900"></p>
 
-#### 10 · After scaling (first 10 rows)
+### 10 · After scaling (first 10 rows)
 
-<p align="center"><img src="assets/screenshots/10_after_scaling.png" alt="Ten-row table after scaling" width="900"></p>
+<p align="left"><img src="assets/screenshots/10_after_scaling.png" alt="Ten-row table after scaling" width="900"></p>
 
-#### 11 · After scaling, mean ≈ 0 and std ≈ 1
+### 11 · After scaling, mean ≈ 0 and std ≈ 1
 
-<p align="center"><img src="assets/screenshots/11_scaled_summary.png" alt="Scaled columns with mean near 0 and std near 1" width="900"></p>
+<p align="left"><img src="assets/screenshots/11_scaled_summary.png" alt="Scaled columns with mean near 0 and std near 1" width="900"></p>
 
-#### 12 · Gender case and CLASS trailing spaces, which the notebooks do not tidy
+### 12 · Gender case and CLASS trailing spaces, which the notebooks do not tidy
 
-<p align="center"><img src="assets/screenshots/12_data_quality.png" alt="Gender case and CLASS trailing spaces" width="900"></p>
+<p align="left"><img src="assets/screenshots/12_data_quality.png" alt="Gender case and CLASS trailing spaces" width="900"></p>
 
-#### 13 · Five customers: raw, mean-filled, and scaled
+### 13 · Five customers: raw, mean-filled, and scaled
 
-<p align="center"><img src="assets/screenshots/13_customer_tables.png" alt="Five customers at three stages" width="900"></p>
+<p align="left"><img src="assets/screenshots/13_customer_tables.png" alt="Five customers at three stages" width="900"></p>
 
-#### 14 · SimpleImputer and the 70/30 split
+### 14 · SimpleImputer and the 70/30 split
 
-<p align="center"><img src="assets/screenshots/14_imputer_and_split.png" alt="SimpleImputer and train/test split" width="900"></p>
+<p align="left"><img src="assets/screenshots/14_imputer_and_split.png" alt="SimpleImputer and train/test split" width="900"></p>
 
-#### 15 · MAE and R² before cleaning, after cleaning, and after scaling
+### 15 · MAE and R² before cleaning, after cleaning, and after scaling
 
-<p align="center"><img src="assets/screenshots/15_regression_metrics.png" alt="MAE and R-squared at three stages" width="900"></p>
+<p align="left"><img src="assets/screenshots/15_regression_metrics.png" alt="MAE and R-squared at three stages" width="900"></p>
 
-#### 16 · Mean and median fill in the diabetes notebook
+### 16 · Mean and median fill in the diabetes notebook
 
-<p align="center"><img src="assets/screenshots/16_imputation_source.png" alt="Mean and median fillna source" width="900"></p>
+<p align="left"><img src="assets/screenshots/16_imputation_source.png" alt="Mean and median fillna source" width="900"></p>
 
-#### 17 · StandardScaler on the mean-filled lab columns
+### 17 · StandardScaler on the mean-filled lab columns
 
-<p align="center"><img src="assets/screenshots/17_scaler_source.png" alt="StandardScaler source" width="900"></p>
+<p align="left"><img src="assets/screenshots/17_scaler_source.png" alt="StandardScaler source" width="900"></p>
 
-#### 18 · Group report title page
+### 18 · Group report title page
 
-<p align="center"><img src="assets/screenshots/18_group_report.png" alt="Group report title page" width="900"></p>
+<p align="left"><img src="assets/screenshots/18_group_report.png" alt="Group report title page" width="900"></p>
+
+
+### 19 — Missing numeric cells by column
+
+Counts of missing entries across the numeric columns.
+
+<p align="left"><img src="assets/screenshots/19_missing_cells_by_feature.png" alt="Missing numeric cells by column" width="900"></p>
+
+### 20 — Mean and median fill values
+
+Compare the observed statistics used to fill gaps in each affected column.
+
+<p align="left"><img src="assets/screenshots/20_imputation_statistics.png" alt="Mean and median fill values" width="900"></p>
+
+### 21 — StandardScaler output checks
+
+The nine scaled numeric features have mean near zero and population standard deviation near one.
+
+<p align="left"><img src="assets/screenshots/21_scaling_checks.png" alt="StandardScaler output checks" width="900"></p>
+
+### 22 — Categorical and identifier audit
+
+Class whitespace, gender casing and repeated IDs in the raw data.
+
+<p align="left"><img src="assets/screenshots/22_categorical_audit.png" alt="Categorical and identifier audit" width="900"></p>
+
+### 23 — Customer evaluation split
+
+One missing target is excluded, leaving 39 training and 10 held-out rows.
+
+<p align="left"><img src="assets/screenshots/23_customer_split.png" alt="Customer evaluation split" width="900"></p>
+
+### 24 — Held-out customer regression
+
+Compare three preprocessing choices on one untouched test split.
+
+<p align="left"><img src="assets/screenshots/24_heldout_regression_metrics.png" alt="Held-out customer regression" width="900"></p>
 
 ---
 
